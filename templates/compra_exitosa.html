@@ -13,6 +13,7 @@
             <h2 class="text-success mb-4">Compra realizada con éxito</h2>
             <p><strong>Cliente:</strong> {{ pedido.Nombre }}</p>
             <p><strong>Correo:</strong> {{ pedido.Correo }}</p>
+            <p><strong>Teléfono:</strong> {{ pedido.telefono|default:"No registrado" }}</p>
             <p><strong>Juego:</strong> {{ juego.Nombre }}</p>
             <p><strong>Cantidad:</strong> {{ pedido.CantidadPedido }}</p>
             <p><strong>Total:</strong> CLP $ {{ pedido.total|intcomma }}</p>

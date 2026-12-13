@@ -1,4 +1,5 @@
 import uuid
+from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
@@ -31,8 +32,16 @@ def generar_codigo_identificacion():
 
 
 class Pedido(models.Model):
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
+    telefono = models.CharField(max_length=25, default='', blank=True)
+    precio_unitario = models.PositiveIntegerField(default=0)
     Pedido_id = models.AutoField(primary_key=True)
-    Juego_id = models.ForeignKey(Juego, on_delete=models.CASCADE)
+    Juego_id = models.ForeignKey(Juego, on_delete=models.PROTECT)
     Nombre = models.CharField(max_length=50)
     Correo = models.EmailField(blank=True)
     CantidadPedido = models.IntegerField(
@@ -52,7 +61,7 @@ class Pedido(models.Model):
 
     @property
     def total(self):
-        return self.Juego_id.Valor * self.CantidadPedido
+        return self.precio_unitario * self.CantidadPedido
 
     def __str__(self):
         return self.Nombre
