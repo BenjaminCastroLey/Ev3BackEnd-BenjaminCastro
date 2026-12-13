@@ -28,10 +28,16 @@ DEBUG = os.getenv('DJANGO_DEBUG', '1') == '1'
 DOMINIO = os.getenv('DJANGO_HOST', '').strip()
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
+if DEBUG:
+    ALLOWED_HOSTS.append('testserver')
 CSRF_TRUSTED_ORIGINS = []
 if DOMINIO:
     ALLOWED_HOSTS.append(DOMINIO)
     CSRF_TRUSTED_ORIGINS.append(f'https://{DOMINIO}')
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
