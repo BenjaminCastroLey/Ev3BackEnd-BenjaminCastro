@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de juegos de mesa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css">
+</head>
+<body class="container pb-5">
+  <nav class="d-flex flex-wrap align-items-center gap-3 py-3 mb-4 border-bottom">
+    <a class="me-auto fs-4" href="{% url 'home' %}">Tienda de juegos</a>
+    {% if user.is_authenticated %}
+      <span>Hola, {{ user.first_name|default:user.username }}</span>
+      {% url 'mis_pedidos' as historial %}
+      {% if historial %}<a href="{{ historial }}">Mis pedidos</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}<button class="btn btn-outline-secondary">Salir</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Entrar</a>
+      <a href="{% url 'registro' %}">Registrarse</a>
+    {% endif %}
+  </nav>
+  <main>{% block contenido %}{% endblock %}</main>
+</body>
+</html>
