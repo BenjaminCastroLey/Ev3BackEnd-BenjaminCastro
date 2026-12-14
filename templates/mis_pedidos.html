@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block contenido %}
+<h1>Mis pedidos</h1>
+{% for p in pedidos %}
+  <article class="border-bottom py-3">
+    <a href="{% url 'compra_exitosa' p.pk %}">{{ p.CodigoIdentificacion }}</a>
+    · {{ p.Juego_id }} × {{ p.CantidadPedido }} · CLP $ {{ p.total|intcomma }}
+    · {{ p.DateTime|date:"d/m/Y H:i" }}
+  </article>
+{% empty %}<p>Todavía no tienes pedidos.</p>{% endfor %}
+{% endblock %}

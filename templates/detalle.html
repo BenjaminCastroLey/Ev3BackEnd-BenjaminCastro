@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block contenido %}
+<h1>{{ juego.Nombre }}</h1>
+
+{% if juego.ImagenCaja %}
+  <img src="{{ juego.ImagenCaja.url }}" width="220" alt="{{ juego.Nombre }}" style="object-fit:contain">
+{% endif %}
+
+<p>{{ juego.Categoria_id }} · Desde {{ juego.EdadRequerida }} años · {{ juego.CantidadJugadores }} jugadores</p>
+<p>CLP $ {{ juego.Valor|intcomma }} · Stock {{ juego.Stock }}</p>
+
+{% if juego.EstadoVenta and juego.Stock > 0 %}
+  <a class="btn btn-primary" href="{% url 'comprar' juego.pk %}">Comprar</a>
+{% else %}
+  <button class="btn btn-danger" disabled>Agotado o no disponible</button>
+{% endif %}
+{% endblock %}
