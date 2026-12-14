@@ -37,8 +37,6 @@ def crear_pedido(*, usuario, juego_id, telefono, cantidad):
         raise ValidationError("Juego no disponible o stock insuficiente.")
 
     juego = Juego.objects.get(pk=juego_id)
-    juego.EstadoVenta = juego.Stock > 0
-    juego.save(update_fields=["EstadoVenta"])
 
     pedido = Pedido(
         usuario=usuario,
